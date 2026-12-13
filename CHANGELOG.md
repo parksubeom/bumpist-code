@@ -12,10 +12,15 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-13
+
+규칙마다 바뀌지 않는 번호를 붙이고(`rules.json`), 디자인 규칙을 bumpist-design의 원칙에 맞춰 다시 쓴 릴리스.
+빈 폴더에서 `init`하면 새 프로젝트를 세우는 `setup-fe-project` 스킬도 함께 들어간다.
+
 ### Added
 
-- 모든 규칙 파일에 규칙 ID 표시를 붙여 `rules.json`에 246개가 모임(CORE·ARCH·UI·A11Y·FIGMA·API·TEST·GIT·SEC·CI·NEXT·REACT·VUE).
-  문장은 바꾸지 않고 보이지 않는 주석만 더함.
+- 모든 규칙 파일에 규칙 ID 표시를 붙여 `rules.json`에 모음(CORE·ARCH·UI·A11Y·FIGMA·API·TEST·GIT·SEC·CI·NEXT·REACT·VUE).
+  문장은 바꾸지 않고 보이지 않는 주석만 더함. 아래 Changed의 두 개를 더해 0.6.0에는 248개.
 
 ### Changed
 
@@ -32,6 +37,7 @@
 
 - `init`이 `setup-fe-project`를 늘 빼고 복사해서, 빈 폴더에서 "새 프로젝트 셋업해줘"라고 해도 그 스킬을 쓸 수 없던 문제.
   이제 `package.json`이 없는 폴더에서는 템플릿까지 함께 복사한다. 이미 있는 프로젝트에는 지금처럼 넣지 않는다.
+  npm 없이 쓰는 `apply-to-project.sh`도 같은 규칙으로 맞춤.
 - Next 규칙의 사실 오류: `cache: 'no-store'` 표기(NEXT-034), next-intl 보간은 ICU 문법(NEXT-020), 레이아웃만으로
   인증 가드하지 않기(NEXT-032).
 - `rules/50`의 lint-staged 대상(`*.{ts,mts,tsx,vue}`)을 실제 템플릿과 맞춤.
@@ -170,7 +176,8 @@ Next.js 3트랙 정합화 + React·Next 앱 템플릿 실물 번들. 이제 Vue�
 
 - 배포 방식을 git submodule → 복사(clone/degit) → **npm CLI**로 전환.
 
-[Unreleased]: https://github.com/parksubeom/bumpist-code/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/parksubeom/bumpist-code/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/parksubeom/bumpist-code/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/parksubeom/bumpist-code/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/parksubeom/bumpist-code/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/parksubeom/bumpist-code/compare/v0.4.1...v0.4.2

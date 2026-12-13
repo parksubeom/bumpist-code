@@ -15,7 +15,7 @@ Claude Code가 작업 전에 읽는 프론트엔드 규칙과 스킬이에요. `
 [개발이 처음이라면 쉬운 설명부터](./비개발자-가이드.md) · [English](./README.en.md) · [용어집](./glossary.md)
 
 > [!NOTE]
-> npm 최신 버전은 0.5.1이에요. 공통 규칙 13개, 프레임워크별 규칙, 스킬 14개가 들어 있어요. main에 새로 들어간 [규칙 번호](#규칙-번호)는 다음 npm 버전에 포함돼요.
+> npm 최신 버전은 0.6.0이에요. 공통 규칙 13개, 프레임워크별 규칙, 스킬 14개가 들어 있고, 규칙마다 [번호](#규칙-번호)가 붙어 있어요.
 
 ## 만든 이유
 
@@ -42,21 +42,14 @@ git add .claude docs/ai CLAUDE.md && git commit -m "chore: adopt bumpist-code gu
 > npx bumpist-code@latest init next
 > ```
 >
-> 그다음 Claude Code에 "새 프로젝트 셋업해 줘"라고 말하면 pnpm과 Turborepo 모노레포, 검사 도구, 테스트 도구를 세워요.
->
-> npm 0.5.1은 이 스킬을 넣지 않아요. 다음 버전이 나오기 전까지는 `init` 뒤에 직접 넣어요.
->
-> ```sh
-> git clone --depth 1 https://github.com/parksubeom/bumpist-code.git .bumpist-code-tmp
-> cp -r .bumpist-code-tmp/skills/setup-fe-project .claude/skills/ && rm -rf .bumpist-code-tmp
-> ```
+> 그다음 Claude Code에 "새 프로젝트 셋업해 줘"라고 말하면 pnpm과 Turborepo 모노레포, 검사 도구, 테스트 도구를 세워요. 0.5.1 이하는 이 스킬을 넣지 않으니 0.6.0 이상을 써요.
 
 <details>
 <summary>팀원과 함께 쓰고 업데이트하기</summary>
 
 - 팀원은 프로젝트를 `git clone`하기만 하면 돼요. 규칙이 프로젝트에 같이 커밋돼 있어요.
 - 최신 규칙은 `npx bumpist-code@latest init <프레임워크>`를 다시 실행해서 받아요. 자동으로 바뀌지는 않아요.
-- 버전을 고정하려면 `npx bumpist-code@0.5.1 init vue`처럼 적어요.
+- 버전을 고정하려면 `npx bumpist-code@0.6.0 init vue`처럼 적어요.
 - 새 프로젝트를 셋업한 뒤에는 이렇게 확인해요.
 
   ```sh

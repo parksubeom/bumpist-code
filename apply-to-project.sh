@@ -7,7 +7,7 @@
 #   rm -rf .bumpist
 #
 # 하는 일 (모두 **복사**, 링크 아님):
-#   (1) 스킬 → .claude/skills (setup-fe-project 제외 = 부트스트랩 전용)
+#   (1) 스킬 → .claude/skills (setup-fe-project는 package.json이 없는 새 프로젝트에서만)
 #   (2) 규칙 → .claude/rules (공통 + 선택 프레임워크)
 #   (3) 템플릿 → docs/ai
 #   (4) .claude/.guide-version 기록 + 붙여넣을 @import 블록 출력
@@ -31,16 +31,22 @@ if [ ! -d "$HUB/skills" ]; then
   exit 1
 fi
 
-# 1) 스킬 복사 (setup-fe-project 제외)
+# 1) 스킬 복사. setup-fe-project는 bin/cli.js와 같이 package.json이 없는 새 프로젝트에만 넣는다.
+NEW_PROJECT=no
+[ -f package.json ] || NEW_PROJECT=yes
 mkdir -p .claude/skills
 for d in "$HUB"/skills/*/; do
   [ -d "$d" ] || continue
   name=$(basename "$d")
-  [ "$name" = "setup-fe-project" ] && continue
+  [ "$name" = "setup-fe-project" ] && [ "$NEW_PROJECT" = no ] && continue
   rm -rf ".claude/skills/$name"
   cp -R "$d" ".claude/skills/$name"
 done
-echo "copied: .claude/skills/ (setup-fe-project 제외)"
+if [ "$NEW_PROJECT" = yes ]; then
+  echo "copied: .claude/skills/ (package.json이 없어 setup-fe-project 포함)"
+else
+  echo "copied: .claude/skills/ (setup-fe-project 제외)"
+fi
 
 # 2) 규칙 복사 (공통 + 선택 프레임워크)
 mkdir -p ".claude/rules/$FW"
