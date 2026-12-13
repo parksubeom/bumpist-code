@@ -31,15 +31,20 @@ git add .claude docs/ai CLAUDE.md && git commit -m "chore: adopt bumpist-code gu
 
 The rules are **copied** into your project. Nothing links back to this repository, so you keep the version you installed until you run `init` again. Pin a version with `npx bumpist-code@0.5.1 init vue`.
 
-To start a new project in an empty folder, use the `setup-fe-project` skill. `init` does not copy it, so for now add it yourself:
+To start a new project in an empty folder, use the `setup-fe-project` skill. Running `init` in a folder without `package.json` copies this skill too. In an empty folder, name the framework:
 
 ```sh
-npx bumpist-code@latest init next   # in an empty folder, name the framework
-git clone --depth 1 https://github.com/parksubeom/bumpist-code.git .bumpist-code-tmp
-cp -r .bumpist-code-tmp/skills/setup-fe-project .claude/skills/ && rm -rf .bumpist-code-tmp
+npx bumpist-code@latest init next
 ```
 
 Then ask Claude Code to "set up a new project". It creates a pnpm and Turborepo monorepo with linting and test tooling.
+
+npm 0.5.1 does not copy this skill. Until the next version, add it yourself after `init`:
+
+```sh
+git clone --depth 1 https://github.com/parksubeom/bumpist-code.git .bumpist-code-tmp
+cp -r .bumpist-code-tmp/skills/setup-fe-project .claude/skills/ && rm -rf .bumpist-code-tmp
+```
 
 ## Skills
 

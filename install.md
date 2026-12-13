@@ -15,7 +15,8 @@ npx bumpist-code@latest init vue      # vue | react | next (생략하면 package
 
 ## 2. 하는 일
 
-- 스킬 → `.claude/skills/` (Claude Code는 `.claude/skills/`만 읽음. `setup-fe-project`는 부트스트랩 전용이라 제외).
+- 스킬 → `.claude/skills/` (Claude Code는 `.claude/skills/`만 읽음). `setup-fe-project`는 부트스트랩 전용이라
+  `package.json`이 없는 새 프로젝트에서만 넣는다(0.5.1까지는 늘 제외).
 - 규칙 → `.claude/rules/` — 공통(`rules/*.md`) + 선택 프레임워크(`rules/<vue|react|next>/*.md`).
 - 템플릿 → `docs/ai/`.
 - 받은 버전 → `.claude/.guide-version` 기록.
@@ -43,7 +44,7 @@ Claude Code 세션에서 스킬(`create-component` 등)이 인식되는지 확�
 
 ## 5. 새 프로젝트 부트스트랩(권장)
 
-빈 프로젝트라면 1번 후 Claude Code에서 **"새 프로젝트 셋업해줘"** → `setup-fe-project` 스킬이
+빈 프로젝트라면 1번(`package.json`이 없으니 프레임워크를 적는다) 후 Claude Code에서 **"새 프로젝트 셋업해줘"** → `setup-fe-project` 스킬이
 pnpm+Turborepo 모노레포·품질 게이트·테스트 툴링까지 세우고 검증한다:
 
 ```

@@ -30,6 +30,8 @@
 
 ### Fixed
 
+- `init`이 `setup-fe-project`를 늘 빼고 복사해서, 빈 폴더에서 "새 프로젝트 셋업해줘"라고 해도 그 스킬을 쓸 수 없던 문제.
+  이제 `package.json`이 없는 폴더에서는 템플릿까지 함께 복사한다. 이미 있는 프로젝트에는 지금처럼 넣지 않는다.
 - Next 규칙의 사실 오류: `cache: 'no-store'` 표기(NEXT-034), next-intl 보간은 ICU 문법(NEXT-020), 레이아웃만으로
   인증 가드하지 않기(NEXT-032).
 - `rules/50`의 lint-staged 대상(`*.{ts,mts,tsx,vue}`)을 실제 템플릿과 맞춤.
