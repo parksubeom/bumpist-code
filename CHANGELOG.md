@@ -12,6 +12,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- npm 배포를 메인테이너 컴퓨터의 `npm publish`에서 GitHub Actions(`release.yml`, npm trusted publisher)로 옮김.
+  `vX.Y.Z` 태그를 올리면 테스트 뒤 배포하고, 출처 증명(provenance)이 붙음.
+
 ## [0.6.0] - 2026-12-13
 
 규칙마다 바뀌지 않는 번호를 붙이고(`rules.json`), 디자인 규칙을 bumpist-design의 원칙에 맞춰 다시 쓴 릴리스.

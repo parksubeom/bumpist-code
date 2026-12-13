@@ -26,9 +26,20 @@
 2. 방향이 맞다고 확인되면 **포크 → 브랜치**에서 작업한다. 브랜치 이름은 `feat/…`, `fix/…`, `docs/…` 식.
 3. **PR을 연다.** PR 템플릿의 체크리스트를 채운다. 특히 — 규칙을 바꾸면 그 규칙을 참조하는
    스킬·README 표도 함께 맞춘다(문서·CLI·스킬·규칙의 정합이 이 허브의 생명이다).
-4. 리뷰 후 머지한다. **배포(git 태그 + npm publish)는 메인테이너가 한다.**
+4. 리뷰 후 머지한다. **배포는 메인테이너가 한다**(아래 「배포」).
    버전은 semver를 따르고, 기존 규칙·스킬이 실제로 바뀔 때만 올린다 —
    자세한 기준은 [README의 버전 관리](./README.md#버전-관리-semver)와 [CHANGELOG.md](./CHANGELOG.md).
+
+## 배포 (메인테이너)
+
+npm 배포는 GitHub Actions의 [`release.yml`](./.github/workflows/release.yml)이 한다. npm의 trusted publisher로
+인증하므로 토큰이 없고, 출처 증명(provenance)이 붙는다.
+
+1. 버전 PR: `package.json`의 `version`을 올리고 `node scripts/build-rules-index.mjs`로 `rules.json`을 다시 만든다.
+   CHANGELOG의 `[Unreleased]`를 새 버전으로 옮기고, README·install.md의 버전 예시를 맞춘다.
+2. 머지한 커밋에 태그를 단다: `git tag vX.Y.Z <커밋> && git push origin vX.Y.Z`
+3. 태그가 올라가면 `release.yml`이 태그와 `package.json` 버전이 같은지 확인하고, 테스트와 `rules.json` 검사를 거쳐 배포한다.
+   이미 npm에 있는 버전이면 건너뛴다. 다시 돌리려면 `gh workflow run release.yml --ref vX.Y.Z`.
 
 ## 커밋 규약 — 한글 + Conventional Commits
 
