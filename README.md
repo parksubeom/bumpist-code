@@ -36,15 +36,20 @@ git add .claude docs/ai CLAUDE.md && git commit -m "chore: adopt bumpist-code gu
 - 그다음 Claude Code를 열고 "기능 계획 잡아 줘"라고 말해 보세요.
 
 > [!TIP]
-> 빈 폴더에서 새 프로젝트를 세울 때는 `setup-fe-project` 스킬을 써요. 이 스킬은 `init`이 복사하지 않아서 지금은 직접 넣어야 해요.
+> 빈 폴더에서 새 프로젝트를 세울 때는 `setup-fe-project` 스킬을 써요. `package.json`이 없는 폴더에서 `init`하면 이 스킬도 같이 들어가요. 빈 폴더에서는 프레임워크를 적어야 해요.
 >
 > ```sh
-> npx bumpist-code@latest init next   # 빈 폴더에서는 프레임워크를 적어야 해요
-> git clone --depth 1 https://github.com/parksubeom/bumpist-code.git .bumpist-code-tmp
-> cp -r .bumpist-code-tmp/skills/setup-fe-project .claude/skills/ && rm -rf .bumpist-code-tmp
+> npx bumpist-code@latest init next
 > ```
 >
 > 그다음 Claude Code에 "새 프로젝트 셋업해 줘"라고 말하면 pnpm과 Turborepo 모노레포, 검사 도구, 테스트 도구를 세워요.
+>
+> npm 0.5.1은 이 스킬을 넣지 않아요. 다음 버전이 나오기 전까지는 `init` 뒤에 직접 넣어요.
+>
+> ```sh
+> git clone --depth 1 https://github.com/parksubeom/bumpist-code.git .bumpist-code-tmp
+> cp -r .bumpist-code-tmp/skills/setup-fe-project .claude/skills/ && rm -rf .bumpist-code-tmp
+> ```
 
 <details>
 <summary>팀원과 함께 쓰고 업데이트하기</summary>

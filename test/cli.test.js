@@ -64,9 +64,13 @@ for (const fw of ['vue', 'react', 'next']) {
     const { dir, status } = runInTemp(['init', fw])
     assert.equal(status, 0, 'exit 0 이어야 함')
 
-    // 스킬 복사됨 + setup-fe-project 는 제외됨
+    // 스킬 복사됨. package.json이 없는 빈 폴더라 setup-fe-project 도 템플릿까지 들어감
     assert.ok(exists(dir, '.claude', 'skills', 'plan-feature', 'SKILL.md'), 'plan-feature 스킬')
-    assert.ok(!exists(dir, '.claude', 'skills', 'setup-fe-project'), 'setup-fe-project 는 제외')
+    assert.ok(exists(dir, '.claude', 'skills', 'setup-fe-project', 'SKILL.md'), 'setup-fe-project 포함')
+    assert.ok(
+      exists(dir, '.claude', 'skills', 'setup-fe-project', 'templates', 'root'),
+      'setup-fe-project 템플릿 포함',
+    )
 
     // 공통 규칙 + 프레임워크 규칙
     assert.ok(exists(dir, '.claude', 'rules', '00-core.md'), '공통 규칙')
@@ -93,6 +97,28 @@ test('프레임워크 인자 없으면 package.json에서 자동 감지한다', 
   assert.equal(status, 0)
   assert.match(stdout, /자동 감지/)
   assert.ok(exists(dir, '.claude', 'rules', 'vue', 'code-style.md'), 'vue 규칙 감지 복사')
+})
+
+test('package.json 이 있는 프로젝트에는 setup-fe-project 를 넣지 않는다', () => {
+  const { dir, stdout, status } = runInTemp(['init', 'react'], (d) => {
+    fs.writeFileSync(path.join(d, 'package.json'), JSON.stringify({ name: 'x' }))
+  })
+  assert.equal(status, 0)
+  assert.ok(exists(dir, '.claude', 'skills', 'plan-feature', 'SKILL.md'), '다른 스킬은 복사')
+  assert.ok(!exists(dir, '.claude', 'skills', 'setup-fe-project'), 'setup-fe-project 제외')
+  assert.match(stdout, /setup-fe-project 제외/)
+})
+
+test('셋업 뒤 재실행해도 예전에 넣은 setup-fe-project 는 지우지 않는다', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bumpist-bootstrap-'))
+  tempDirs.push(dir)
+  const run = () =>
+    execFileSync(process.execPath, [CLI, 'init', 'next'], { cwd: dir, encoding: 'utf8' })
+  assert.match(run(), /setup-fe-project 포함/)
+  // setup-fe-project 로 모노레포를 세운 뒤의 상태
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'x' }))
+  assert.match(run(), /setup-fe-project 제외/)
+  assert.ok(exists(dir, '.claude', 'skills', 'setup-fe-project', 'SKILL.md'), '예전 사본 유지')
 })
 
 test('next 는 react보다 우선 감지된다', () => {

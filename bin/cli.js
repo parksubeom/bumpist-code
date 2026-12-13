@@ -26,7 +26,7 @@ bumpist-code v${pkg.version}
   (프레임워크 생략 시 package.json에서 자동 감지)
 
 하는 일 (모두 복사):
-  - 스킬  → .claude/skills/   (setup-fe-project 제외)
+  - 스킬  → .claude/skills/   (setup-fe-project는 package.json이 없는 새 프로젝트에서만)
   - 규칙  → .claude/rules/    (공통 + 선택 프레임워크)
   - 템플릿 → docs/ai/
   - 버전 기록 → .claude/.guide-version
@@ -106,7 +106,10 @@ function copyMdFiles(srcDir, destDir) {
 
 console.log(`\nbumpist-code v${pkg.version} → ${fw}${detected ? ' (자동 감지)' : ''}\n`)
 
-// 1) 스킬 복사 (setup-fe-project 제외)
+// 1) 스킬 복사
+// setup-fe-project는 빈 폴더에 모노레포를 세우는 스킬이라, package.json이 없는 새 프로젝트에만 넣는다.
+// 이미 있는 프로젝트에는 필요 없고 템플릿 폴더만 커진다. 예전에 넣어 둔 사본은 지우지 않는다.
+const isNewProject = !fs.existsSync(path.join(CWD, 'package.json'))
 const skillsSrc = path.join(PKG_ROOT, 'skills')
 const skillsDest = path.join(CWD, '.claude', 'skills')
 fs.mkdirSync(skillsDest, { recursive: true })
@@ -114,12 +117,16 @@ let skillCount = 0
 for (const name of fs.readdirSync(skillsSrc)) {
   const s = path.join(skillsSrc, name)
   if (!fs.statSync(s).isDirectory()) continue
-  if (name === 'setup-fe-project') continue
+  if (name === 'setup-fe-project' && !isNewProject) continue
   removeDir(path.join(skillsDest, name)) // 재실행 시 기존 스킬 폴더 정리 (수동 재귀 — Node 24 안전)
   copyDir(s, path.join(skillsDest, name))
   skillCount++
 }
-console.log(`  copied  .claude/skills/       (${skillCount}개 스킬, setup-fe-project 제외)`)
+console.log(
+  `  copied  .claude/skills/       (${skillCount}개 스킬, ${
+    isNewProject ? 'package.json이 없어 setup-fe-project 포함' : 'setup-fe-project 제외'
+  })`,
+)
 
 // 2) 규칙 복사 (공통 + 선택 프레임워크)
 const rulesDest = path.join(CWD, '.claude', 'rules')
@@ -165,4 +172,5 @@ if (!fs.existsSync(claudeMd)) {
   console.log('----------------------------------------')
 }
 console.log(`\n확인:  ls .claude/skills/`)
+if (isNewProject) console.log(`새 프로젝트라면 Claude Code에 "새 프로젝트 셋업해 줘"라고 말하세요.`)
 console.log(`💡 디자인 craft 강화(선택):  npx impeccable install   → /impeccable init\n`)
