@@ -1,0 +1,72 @@
+name: release
+
+# vX.Y.Z 태그가 올라오면 bumpist-code를 npm에 배포한다.
+# npm의 trusted publisher(OIDC)로 인증해서 토큰 비밀값이 없고, 출처 증명(provenance)이 자동으로 붙는다.
+# npmjs.com의 bumpist-code 설정에서 이 저장소(parksubeom/bumpist-code)와 이 파일 이름(release.yml)을
+# trusted publisher로 등록해야 동작한다.
+# 이미 올린 태그를 다시 배포하려면: gh workflow run release.yml --ref vX.Y.Z
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # npm trusted publisher(OIDC) 인증
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # 태그에서만 돈다. 브랜치에서 수동 실행하면 아무것도 하지 않는다.
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Use Node 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # trusted publisher 인증은 npm 11.5.1 이상이 필요하다.
+      - name: npm 11.5.1 이상 확인
+        run: |
+          current=$(npm --version)
+          if [ "$(printf '%s\n' 11.5.1 "$current" | sort -V | head -1)" != 11.5.1 ]; then
+            npm install --global npm@^11.5.1
+          fi
+          npm --version
+
+      - name: 태그와 package.json 버전이 같은지 확인
+        run: |
+          expected="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "::error::태그 $GITHUB_REF_NAME 와 package.json 버전 $expected 이 다릅니다."
+            exit 1
+          fi
+
+      - name: 이미 npm에 있는 버전이면 건너뛰기
+        id: published
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$(npm view "bumpist-code@$version" version 2>/dev/null)" = "$version" ]; then
+            echo "::notice::bumpist-code@$version 은 이미 npm에 있어 배포하지 않습니다."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: CLI 테스트
+        if: steps.published.outputs.skip != 'true'
+        run: npm test
+
+      - name: rules.json이 규칙 표시와 같은지 확인
+        if: steps.published.outputs.skip != 'true'
+        run: node scripts/build-rules-index.mjs && git diff --exit-code rules.json
+
+      - name: npm 배포
+        if: steps.published.outputs.skip != 'true'
+        run: npm publish
