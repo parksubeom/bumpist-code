@@ -9,7 +9,7 @@
 
 Frontend rules and skills that Claude Code reads before it works. `npx bumpist-code init` copies rule documents and skills into the `.claude/` folder of a Vue, React or Next.js project, and Claude Code then follows those rules for folder layout, components and tests.
 
-The latest npm version is 0.5.1. It contains 13 shared rule files, rules per framework, and 14 skills. Rule IDs, which are on main, ship in the next npm version.
+The latest npm version is 0.6.0. It contains 13 shared rule files, rules per framework, and 14 skills, and every rule has an [ID](#rule-ids).
 
 ## Why it exists
 
@@ -29,7 +29,7 @@ git add .claude docs/ai CLAUDE.md && git commit -m "chore: adopt bumpist-code gu
 - If there is no `CLAUDE.md`, one is created. If there is, the CLI prints the lines to add.
 - Then open Claude Code and say "plan this feature".
 
-The rules are **copied** into your project. Nothing links back to this repository, so you keep the version you installed until you run `init` again. Pin a version with `npx bumpist-code@0.5.1 init vue`.
+The rules are **copied** into your project. Nothing links back to this repository, so you keep the version you installed until you run `init` again. Pin a version with `npx bumpist-code@0.6.0 init vue`.
 
 To start a new project in an empty folder, use the `setup-fe-project` skill. Running `init` in a folder without `package.json` copies this skill too. In an empty folder, name the framework:
 
@@ -37,14 +37,7 @@ To start a new project in an empty folder, use the `setup-fe-project` skill. Run
 npx bumpist-code@latest init next
 ```
 
-Then ask Claude Code to "set up a new project". It creates a pnpm and Turborepo monorepo with linting and test tooling.
-
-npm 0.5.1 does not copy this skill. Until the next version, add it yourself after `init`:
-
-```sh
-git clone --depth 1 https://github.com/parksubeom/bumpist-code.git .bumpist-code-tmp
-cp -r .bumpist-code-tmp/skills/setup-fe-project .claude/skills/ && rm -rf .bumpist-code-tmp
-```
+Then ask Claude Code to "set up a new project". It creates a pnpm and Turborepo monorepo with linting and test tooling. Versions 0.5.1 and earlier do not copy this skill, so use 0.6.0 or later.
 
 ## Skills
 
