@@ -6,7 +6,7 @@
 
 ## 결정
 
-npm 공개 + provenance, Changesets. npm 로그인은 trusted publishing(GitHub Actions OIDC)으로 하고 저장소에 토큰을 두지 않는다. npm에 아직 없는 패키지의 첫 배포만 2단계 인증을 건너뛰는 1회용 토큰을 쓰고, 배포 뒤 trusted publisher를 등록하고 토큰을 지운다.
+npm 공개 + provenance, Changesets. npm 로그인은 trusted publishing(GitHub Actions OIDC)으로 하고 저장소에 토큰을 두지 않는다. npm에 아직 없는 패키지는 trusted publisher를 등록할 수 없어서, 첫 버전은 메인테이너가 2단계 인증으로 직접 올리거나 2단계 인증을 건너뛰는 1회용 토큰으로 올린다(npm은 2027년 1월에 이 토큰의 바로 배포를 막을 예정). trusted publisher는 그 패키지의 다음 배포 직전에 등록한다(등록 후 2일 안에 배포하지 않으면 만료).
 
 ## 이유
 
