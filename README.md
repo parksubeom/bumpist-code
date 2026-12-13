@@ -10,20 +10,16 @@
   <a href="#써-보기">써 보기</a> · <a href="#말로-시키면-되는-스킬">스킬</a> · <a href="#규칙-번호">규칙 번호</a> · <a href="#bumpist-저장소">다른 저장소</a>
 </p>
 
-AI에게 화면을 맡겨도, 프로젝트마다 같은 구조와 같은 품질로 나오게 하는 프론트엔드 룰북이에요.
+Claude Code가 작업 전에 읽는 프론트엔드 규칙과 스킬이에요. `npx bumpist-code init`이 Vue, React, Next.js 프로젝트의 `.claude/`에 규칙 문서와 스킬을 복사하고, Claude Code는 그 규칙대로 폴더를 나누고 컴포넌트와 테스트를 써요.
 
 [개발이 처음이라면 쉬운 설명부터](./비개발자-가이드.md) · [English](./README.en.md) · [용어집](./glossary.md)
 
 > [!NOTE]
-> npm v0.5.1이에요. Vue, React, Next.js 세 가지 프레임워크와 Claude 스킬 14개가 들어 있어요. main에 새로 들어간 [규칙 번호](#규칙-번호)는 다음 npm 버전에 포함돼요.
+> npm 최신 버전은 0.5.1이에요. 공통 규칙 13개, 프레임워크별 규칙, 스킬 14개가 들어 있어요. main에 새로 들어간 [규칙 번호](#규칙-번호)는 다음 npm 버전에 포함돼요.
 
-## 왜 필요한가요
+## 만든 이유
 
-- AI에게 "화면 만들어 줘"라고만 하면 폴더 배치도, 작성법도, 테스트도 매번 달라요.
-- AI가 필요 없는 패키지를 깔거나 설정을 마음대로 바꿔요.
-- 실전에서 밟은 함정을 다음 프로젝트에서 또 밟아요.
-
-bumpist-code는 폴더 구조, 컴포넌트, 테스트, 커밋 규칙을 Claude Code가 작업 전에 읽는 형태로 넣어 둬요. 규칙을 외울 필요 없이 하고 싶은 일을 말로 시키면 돼요.
+Claude Code에 같은 일을 시켜도 폴더 배치, 상태 관리, 테스트 방식이 프로젝트마다 달랐고, 묻지 않은 패키지를 설치하거나 설정을 바꾸기도 했어요. 그래서 기준을 규칙 문서로 적어 Claude Code가 작업 전에 읽게 했어요. 규칙을 외우지 않아도 하고 싶은 일을 말하면 돼요.
 
 ## 써 보기
 
@@ -40,7 +36,15 @@ git add .claude docs/ai CLAUDE.md && git commit -m "chore: adopt bumpist-code gu
 - 그다음 Claude Code를 열고 "기능 계획 잡아 줘"라고 말해 보세요.
 
 > [!TIP]
-> 새 프로젝트라면 빈 폴더에서 `init`을 먼저 실행하고, Claude Code에 "새 프로젝트 셋업해 줘"라고 말해요. 모노레포, 검사 도구, 테스트 도구를 세우고 예시 화면까지 심어 줘요.
+> 빈 폴더에서 새 프로젝트를 세울 때는 `setup-fe-project` 스킬을 써요. 이 스킬은 `init`이 복사하지 않아서 지금은 직접 넣어야 해요.
+>
+> ```sh
+> npx bumpist-code@latest init next   # 빈 폴더에서는 프레임워크를 적어야 해요
+> git clone --depth 1 https://github.com/parksubeom/bumpist-code.git .bumpist-code-tmp
+> cp -r .bumpist-code-tmp/skills/setup-fe-project .claude/skills/ && rm -rf .bumpist-code-tmp
+> ```
+>
+> 그다음 Claude Code에 "새 프로젝트 셋업해 줘"라고 말하면 pnpm과 Turborepo 모노레포, 검사 도구, 테스트 도구를 세워요.
 
 <details>
 <summary>팀원과 함께 쓰고 업데이트하기</summary>
@@ -56,27 +60,8 @@ git add .claude docs/ai CLAUDE.md && git commit -m "chore: adopt bumpist-code gu
 
 </details>
 
-## 어떻게 동작하나요
-
-1. `npx bumpist-code init`이 규칙과 스킬을 내 프로젝트의 `.claude/`로 복사해요.
-2. Claude Code는 작업 전에 이 규칙을 읽어요.
-3. 하고 싶은 일을 말하면 계획, 만들기, 테스트, 자기 리뷰, 커밋, PR 순서로 진행해요.
-
 > [!IMPORTANT]
-> 규칙은 내 프로젝트로 **복사**돼요. 이 저장소에 묶이지 않고, 받은 시점의 버전이 그대로 남아요. 최신 규칙이 필요하면 `init`을 다시 실행해요.
-
-<details>
-<summary>같은 흐름을 그림으로 보기</summary>
-
-```mermaid
-flowchart LR
-  hub["bumpist-code<br/>규칙 13개 + 프레임워크별 규칙<br/>스킬 14개"] -- "npx bumpist-code init" --> proj["내 프로젝트<br/>.claude/rules<br/>.claude/skills<br/>CLAUDE.md"]
-  proj --> claude["Claude Code가<br/>작업 전에 규칙을 읽음"]
-  you(["'회원 목록 화면 만들어줘'"]) --> claude
-  claude --> flow["계획 · 만들기 · 테스트<br/>자기 리뷰 · 커밋 · PR"]
-```
-
-</details>
+> 규칙은 내 프로젝트로 **복사**돼요. 이 저장소와 이어져 있지 않아서, 받은 시점의 버전이 그대로 남아요. 최신 규칙이 필요하면 `init`을 다시 실행해요.
 
 ## 말로 시키면 되는 스킬
 
@@ -109,18 +94,18 @@ flowchart LR
 
 </details>
 
-## 이런 경우엔 안 맞아요
+## 맞지 않는 경우
 
-잘 맞는 건 Claude Code로 Vue, React, Next.js(App Router)와 TypeScript 프론트엔드를 맡기는데, 프로젝트가 늘수록 구조와 품질이 들쭉날쭉한 경우예요. 이미 코드가 있는 프로젝트에도 규칙과 스킬 문서만 더하니, 붙였다 떼기 쉬워요.
+Claude Code로 Vue, React, Next.js(App Router)와 TypeScript 프론트엔드를 만드는 프로젝트를 위한 것이에요. 이미 코드가 있는 프로젝트에는 문서만 더하니, 맞지 않으면 `.claude/`의 파일을 지우면 돼요.
 
 - Claude Code를 쓰지 않아요.
 - Angular, Svelte, Solid를 써요.
-- 이미 팀 표준이 확고해요.
+- 팀에 이미 정해진 표준이 있어요.
 - 새 프로젝트를 세울 때 pnpm, Turborepo, Feature-Sliced Design 조합이 싫다면 `setup-fe-project` 스킬만 쓰지 않으면 돼요.
 
 ## 규칙 번호
 
-규칙마다 바뀌지 않는 번호(예: `CORE-001`)가 붙어요. 리뷰 코멘트, 자동 검사 실패, 회고가 모두 이 번호로 규칙을 가리켜서, 어떤 규칙이 자주 깨지는지 셀 수 있어요.
+규칙마다 바뀌지 않는 번호(예: `CORE-001`)가 붙어요. 규칙 문장이 바뀌어도 번호는 그대로라서, 다른 도구가 번호로 규칙을 가리킬 수 있어요. 예를 들어 bumpist-agents의 검사 결과(C5)는 깨진 규칙을 이 번호로 적고, 그걸 모으면 어떤 규칙이 자주 깨지는지 셀 수 있어요.
 
 <details>
 <summary>번호는 어떻게 붙고 어디에 모이나요</summary>
@@ -134,7 +119,7 @@ flowchart LR
 
 - `node scripts/build-rules-index.mjs`가 번호를 모아 [`rules.json`](https://parksubeom.github.io/bumpist-code/rules.json)을 만들어요. 다른 도구는 이 파일로 규칙을 읽어요.
 - 번호만 고치고 `rules.json`을 다시 만들지 않으면 자동 검사(`rules-index`)가 막아요.
-- 지금은 모든 규칙 파일의 규칙 246개에 번호가 붙어 있어요. 새 규칙에 번호를 붙이는 법은 [docs/rule-ids.md](./docs/rule-ids.md)에 있어요.
+- 지금은 모든 규칙 파일의 규칙 248개에 번호가 붙어 있어요. 새 규칙에 번호를 붙이는 법은 [docs/rule-ids.md](./docs/rule-ids.md)에 있어요.
 
 </details>
 
@@ -143,7 +128,7 @@ flowchart LR
 
 기본 디자인 기준은 [bumpist-design](https://github.com/parksubeom/bumpist-design)의 원칙(UI-003부터 UI-011까지)이에요. [`rules/30-design.md`](./rules/30-design.md)가 그 원칙을 화면 코드에서 지키는 법을 담고 있어요. 칸막이 선 대신 여백으로 나누기, 모서리 12·16px, 신호등 색 대신 브랜드 색의 밝기 같은 것들이에요. 디자인 토큰이 있는 프로젝트에서는 언제나 토큰이 최종 기준이에요.
 
-미감을 더 끌어올리고 싶다면 [impeccable](https://github.com/pbakaus/impeccable)을 함께 쓸 수 있어요(`npx impeccable install`).
+화면을 다듬고 점수를 매기는 도구가 필요하면 [impeccable](https://github.com/pbakaus/impeccable)을 Claude Code 플러그인으로 함께 쓸 수 있어요(`claude plugin marketplace add pbakaus/impeccable`, `claude plugin install impeccable@impeccable`).
 
 </details>
 
@@ -217,15 +202,15 @@ npm에 [semver](https://semver.org/lang/ko/)로 배포해요. 받은 버전은 �
 
 ## Bumpist 저장소
 
-하나만 골라 써도 되고, 함께 쓰면 서로 파일을 주고받아요. 제품군 전체에 걸친 결정 기록은 [docs/suite](./docs/suite/README.md)에 있어요.
+따로 써도 되고, 함께 쓰면 정해 둔 파일 형식으로 서로 이어져요. 저장소 여러 개에 걸친 결정 기록은 [docs/suite](./docs/suite/README.md)에 있어요.
 
-| 저장소 | 하는 일 |
+| 저장소 | 들어 있는 것 |
 | --- | --- |
-| [bumpist-design](https://github.com/parksubeom/bumpist-design) | 색만 바꾸면 되는 디자인 시스템 |
-| [bumpist-agents](https://github.com/parksubeom/bumpist-agents) | 아이디어에서 미리보기까지 가는 작업 순서 |
-| **bumpist-code (지금 보는 곳)** | AI가 같은 방식으로 코드를 쓰게 하는 룰북 |
-| [bumpist-ship](https://github.com/parksubeom/bumpist-ship) | 파일 하나로 붙이는 자동 검사 |
-| [claude-distill](https://github.com/parksubeom/claude-distill) | Claude가 배운 것을 자동으로 기록 |
+| **bumpist-code** (여기) | Claude Code가 작업 전에 읽는 프론트엔드 규칙과 스킬 (Vue, React, Next.js) |
+| [bumpist-design](https://github.com/parksubeom/bumpist-design) | 디자인 토큰과 React 부품 (`@bumpist/tokens`, `@bumpist/ui`) |
+| [bumpist-agents](https://github.com/parksubeom/bumpist-agents) | 아이디어를 Next.js 서비스로 만드는 Claude Code 플러그인 |
+| [bumpist-ship](https://github.com/parksubeom/bumpist-ship) | GitHub Actions 재사용 워크플로: 검사, Vercel 배포, npm 배포 |
+| [claude-distill](https://github.com/parksubeom/claude-distill) | Claude Code 세션에서 알게 된 것과 함정을 기록하는 훅 |
 
 ## 기여
 

@@ -1,97 +1,107 @@
 > This English README may lag behind the Korean [README.md](./README.md), which is the source of truth.
 
-<p align="center">
-  <img src="./assets/banner.svg" alt="Bumpist Code — Bump the rules. Ship consistent frontends." width="100%">
-</p>
+<h1 align="center"><img src="./assets/banner.svg" alt="bumpist-code" width="100%"></h1>
 
 <p align="center">
   <a href="https://github.com/parksubeom/bumpist-code/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/parksubeom/bumpist-code/ci.yml?branch=main&style=flat-square&label=CI"></a>
-  <img alt="npm" src="https://img.shields.io/npm/v/bumpist-code?style=flat-square&color=6d6afe&label=bumpist-code">
-  <img alt="npm downloads" src="https://img.shields.io/npm/dt/bumpist-code?style=flat-square&color=20C20E&label=downloads">
-  <img alt="Vue" src="https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white">
-  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white">
-  <img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-skills-6d6afe?style=flat-square">
-  <img alt="Architecture" src="https://img.shields.io/badge/architecture-FSD-ff7a45?style=flat-square">
+  <a href="https://www.npmjs.com/package/bumpist-code"><img alt="npm" src="https://img.shields.io/npm/v/bumpist-code?style=flat-square&color=4F46E5&label=npm"></a>
 </p>
 
-# Bumpist Code
+Frontend rules and skills that Claude Code reads before it works. `npx bumpist-code init` copies rule documents and skills into the `.claude/` folder of a Vue, React or Next.js project, and Claude Code then follows those rules for folder layout, components and tests.
 
-> **Bump the rules. Ship consistent frontends.**
+The latest npm version is 0.5.1. It contains 13 shared rule files, rules per framework, and 14 skills. Rule IDs, which are on main, ship in the next npm version.
 
-**Vibe coding is fast, but structure and quality vary from project to project.**
-Ask an AI to "build a screen" and you get different folder layouts, component patterns, and tests every time.
+## Why it exists
 
-Bumpist Code wires frontend standards (structure, components, tests, commits) into **Claude Code skills**,
-so the AI reads the rules before it works and builds **the same way every time**. No conventions to memorize — just describe what you want.
+Given the same task, Claude Code laid out folders, state and tests differently in every project, and sometimes installed packages or changed settings nobody asked for. So the standards are written down as rule documents that Claude Code reads before it starts. You describe what you want instead of memorising the rules.
+
+## Try it
+
+You need Node 18 or later and [Claude Code](https://claude.com/claude-code). No account or server.
 
 ```sh
-npx bumpist-code@latest init   # auto-detects vue | react | next, wires rules & skills into .claude/
+cd my-project
+npx bumpist-code@latest init vue     # vue | react | next (detected from package.json if omitted)
+git add .claude docs/ai CLAUDE.md && git commit -m "chore: adopt bumpist-code guide"
 ```
 
-All you need is **Node 18+** and **[Claude Code](https://claude.com/claude-code)**. No account, no server, no extra config, zero dependencies.
+- `.claude/skills`, `.claude/rules` and `docs/ai` are copied, and the version is written to `.claude/.guide-version`.
+- If there is no `CLAUDE.md`, one is created. If there is, the CLI prints the lines to add.
+- Then open Claude Code and say "plan this feature".
 
-<sub>🇰🇷 The Korean <a href="./README.md">README</a> carries a few extra sections (detailed scenarios, version policy, a beginner walkthrough), but this page stands on its own. · 📖 <a href="./glossary.md">Glossary</a></sub>
+The rules are **copied** into your project. Nothing links back to this repository, so you keep the version you installed until you run `init` again. Pin a version with `npx bumpist-code@0.5.1 init vue`.
 
-## Is this the right tool for you?
+To start a new project in an empty folder, use the `setup-fe-project` skill. `init` does not copy it, so for now add it yourself:
 
-Being honest: this isn't a neutral, one-size-fits-all utility — it's an **opinionated standard**.
+```sh
+npx bumpist-code@latest init next   # in an empty folder, name the framework
+git clone --depth 1 https://github.com/parksubeom/bumpist-code.git .bumpist-code-tmp
+cp -r .bumpist-code-tmp/skills/setup-fe-project .claude/skills/ && rm -rf .bumpist-code-tmp
+```
 
-- ✅ **Great fit** — you **build frontends with Claude Code**, and structure/quality drift as your project count grows. You're on Vue · React · or Next.js (App Router), with TypeScript.
-- 🤔 **Just layering it on** — for an existing project, `init` **only copies rule and skill docs**. Your build, bundler, and package manager are left untouched. Easy to add and remove.
-- ⚠️ **Where the opinions get strong** — bootstrapping a *new* project with `setup-fe-project` is opinionated: it sets up a **pnpm + Turborepo monorepo with Feature-Sliced Design**. Don't want that stack? Skip this one skill — the rules and other skills still work.
-- ❌ **Not for you** — if you don't use Claude Code, you're on an unsupported framework (Angular · Svelte · Solid), or your team already has a firm standard.
-
-## Why
-
-Vibe coding has chronic diseases: project structure decays, security is an afterthought, and quality changes from session to session. Bumpist Code pins quality down with **rules + skills**: you don't memorize conventions — Claude Code reads them before it works, every time.
-
-One `npx` command installs the standard into your project:
-
-- **13 shared rules** — guardrails, project structure (Feature-Sliced Design), design baseline, accessibility, API types, testing, git/PR policy, security, CI — plus framework-specific rule sets for **Vue**, **React**, and **Next.js (App Router)** — copied into `.claude/rules`
-- **14 Claude Code skills** that turn those rules into executable workflows — 13 are copied into `.claude/skills`; the 14th, `setup-fe-project`, ships inside the package and drives new-project bootstrap
-- **3 app-template tracks** (Vue · React · Next.js) bundled in the package — used by `setup-fe-project` when bootstrapping a new project, so setup is copy-and-run (they are not copied into `.claude`)
-- A `CLAUDE.md` wired with `@import` (created if you don't have one; if you do, the CLI prints the import block for you to paste), and the installed version recorded in `.claude/.guide-version`
-
-Everything is a **copy** — your repo owns it, nothing phones home, and updating means re-running the command with a newer version (semver, pinnable: `npx bumpist-code@0.5.1 init vue`).
-
-## What it standardizes
-
-TypeScript strict · Feature-Sliced Design · Tailwind v4 + `cva`/`cn` + design tokens · TanStack Query · openapi-typescript · pnpm + Turborepo monorepo · Vitest + Playwright + Storybook · oxlint + ESLint + Prettier + commitlint + husky.
-
-Per-framework tracks: **Vue** (Vue Router, Pinia, vue-i18n), **React** (React Router, Zustand, react-i18next), **Next.js** (App Router, RSC fetch + Server Actions, Zustand, next-intl).
+Then ask Claude Code to "set up a new project". It creates a pnpm and Turborepo monorepo with linting and test tooling.
 
 ## Skills
 
-| Skill | What it does |
+Say what you want to do and the matching skill is used.
+
+| When you say | Skill |
 | --- | --- |
-| `dev-workflow` | Entry point — routes any task to the right rules and skill |
-| `plan-feature` | Interviews intent on big/vague tasks, plans steps, delegates to build skills |
-| `setup-fe-project` | Bootstraps a pnpm + Turborepo monorepo with quality gates and test tooling |
-| `create-component` | Component + story + spec scaffold (typed Props, cva/cn, dark mode, a11y, i18n) |
-| `implement-from-figma` | Reads Figma designs via MCP, implements to tokens and conventions |
-| `create-slice` | FSD slice scaffold (ui/model/api + public API) |
-| `gen-api-types` | Regenerates types from OpenAPI and wires type-safe Query hooks |
-| `gen-tokens` | Regenerates Tailwind design tokens from a Token Studio export |
-| `write-test` | Picks the right layer: unit, component, MSW integration, Playwright E2E |
-| `debug-issue` | Reproduce → hypothesis → verify → minimal fix → regression spec |
-| `create-adr` | Records architecture decisions |
-| `review-changes` | Self-reviews the current diff against the rules |
-| `prepare-commit` | Branch guard + concern check + conventional commit message |
-| `prepare-pr` | Runs the verification runbook and fills in the PR description |
+| "Where do I start?" | `dev-workflow` |
+| "Plan this feature first" | `plan-feature` |
+| "Set up a new project" | `setup-fe-project` |
+| "Make a button component" | `create-component` |
+| "Build this Figma screen" | `implement-from-figma` |
+| "Add a member list screen" | `create-slice` |
+| "Regenerate the API types" | `gen-api-types` |
+| "Update the design tokens" | `gen-tokens` |
+| "Add tests" | `write-test` |
+| "This doesn't work" | `debug-issue` |
+| "Record this decision" | `create-adr` |
+| "Review my changes" | `review-changes` |
+| "Tidy up the commits" | `prepare-commit` |
+| "Open a PR" | `prepare-pr` |
 
-Typical flow: say *"build the member list screen"* → `plan-feature` → `create-slice` / `create-component` → `write-test` → `review-changes` → `prepare-commit` → `prepare-pr`.
+## When it does not fit
 
-## Design baseline
+It is for TypeScript frontends built with Vue, React or Next.js (App Router) and Claude Code. In an existing project it only adds documents, so you can remove it by deleting the files in `.claude/`.
 
-The [bumpist-design](https://github.com/parksubeom/bumpist-design) principles (UI-003 to UI-011): spacing and type size instead of dividers and shadows, no pure white or black, 12px and 16px corners only, status shown with the brand color's lightness instead of traffic-light colors, and mobile first for consumer apps. Design tokens always win. For deeper design craft, it pairs with [impeccable](https://github.com/pbakaus/impeccable) (optional, installed separately).
+- You don't use Claude Code.
+- You use Angular, Svelte or Solid.
+- Your team already has its own standard.
+- If you don't want pnpm, Turborepo and Feature-Sliced Design for a new project, skip `setup-fe-project`. The other rules and skills still apply.
 
-## Learn more (Korean)
+## Rule IDs
 
-- [Full README](./README.md) — complete rules, scenarios, and internals
-- [install.md](./install.md) — installation details
-- [skills/README.md](./skills/README.md) — per-skill documentation
-- [glossary.md](./glossary.md) — plain-language glossary for newcomers
+Each rule has an ID that never changes, such as `CORE-001`. The wording of a rule can change while its ID stays the same, so other tools can point at rules by ID. For example, bumpist-agents records broken rules by ID in its quality report (C5), which lets you count which rules break most often.
+
+The ID sits in an HTML comment above the rule, so readers don't see it:
+
+```md
+<!-- rule: CORE-001 | severity: error | enforce: review -->
+- 명시되지 않은 패키지, 설정을 임의로 추가하지 않는다.
+```
+
+`node scripts/build-rules-index.mjs` collects them into [`rules.json`](https://parksubeom.github.io/bumpist-code/rules.json). CI (`rules-index`) fails if the IDs change and `rules.json` is not rebuilt. All 248 rules have IDs. How to add one is in [docs/rule-ids.md](./docs/rule-ids.md) (Korean).
+
+## Stack
+
+- **Shared:** TypeScript strict, TanStack Query, openapi-typescript, Tailwind v4 with cva/cn and design tokens, Feature-Sliced Design, pnpm and Turborepo, Vitest, Playwright and Storybook, oxlint, ESLint, Prettier, commitlint and husky
+- **Vue:** Vite, Vue Router, Pinia, Vue Query, vue-i18n, @vue/test-utils
+- **React:** Vite, React Router, Zustand, React Query, react-i18next, React Testing Library
+- **Next.js:** App Router, RSC fetch and Server Actions, Zustand, React Query, next-intl, React Testing Library
+
+The design baseline is the [bumpist-design](https://github.com/parksubeom/bumpist-design) principles UI-003 to UI-011, applied to screen code in [`rules/30-design.md`](./rules/30-design.md).
+
+## Bumpist repositories
+
+| Repository | What it contains |
+| --- | --- |
+| **bumpist-code** (here) | Frontend rules and skills that Claude Code reads before it works (Vue, React, Next.js) |
+| [bumpist-design](https://github.com/parksubeom/bumpist-design) | Design tokens and React components (`@bumpist/tokens`, `@bumpist/ui`) |
+| [bumpist-agents](https://github.com/parksubeom/bumpist-agents) | A Claude Code plugin that turns an idea into a Next.js service |
+| [bumpist-ship](https://github.com/parksubeom/bumpist-ship) | Reusable GitHub Actions workflows: checks, Vercel deploys, npm publishing |
+| [claude-distill](https://github.com/parksubeom/claude-distill) | Hooks that record what Claude Code learned and the gotchas it hit in each session |
 
 ## License
 
