@@ -19,7 +19,7 @@ jobs:
         node: [18, 20, 22, 24]
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Use Node ${{ matrix.node }}
         uses: actions/setup-node@v5
@@ -36,7 +36,7 @@ jobs:
     name: rules-index
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Use Node 22
         uses: actions/setup-node@v5
