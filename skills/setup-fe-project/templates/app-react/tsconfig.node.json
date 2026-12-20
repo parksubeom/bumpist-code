@@ -1,6 +1,6 @@
 // TSConfig for modules that run in the Node.js environment (tooling configs).
 {
-  "extends": "@tsconfig/node24/tsconfig.json",
+  "extends": "@tsconfig/node26/tsconfig.json",
   "include": [
     "vite.config.*",
     "vitest.config.*",
