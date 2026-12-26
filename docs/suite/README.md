@@ -16,3 +16,4 @@
 - [ADR-012. 시각 QA 관문](adr/012-visual-qa-gate.md) — 제안
 - [ADR-013. 화면 품질 도구](adr/013-ui-quality-tool.md) — 제안
 - [ADR-014. 사람은 결정 카드로 정한다](adr/014-decision-cards.md) — 제안
+- [ADR-015. 핵심 화면은 실제 디자인 시스템으로 만든 시안을 보고 고른다](adr/015-visual-comps.md) — 제안
