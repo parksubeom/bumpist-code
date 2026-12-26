@@ -89,7 +89,19 @@ The ID sits in an HTML comment above the rule, so readers don't see it:
 - **React:** Vite, React Router, Zustand, React Query, react-i18next, React Testing Library
 - **Next.js:** App Router, RSC fetch and Server Actions, Zustand, React Query, next-intl, React Testing Library
 
-The design baseline is the [bumpist-design](https://github.com/parksubeom/bumpist-design) principles UI-003 to UI-011, applied to screen code in [`rules/30-design.md`](./rules/30-design.md).
+The design baseline is the [bumpist-design](https://github.com/parksubeom/bumpist-design) principles UI-003 to UI-011, applied to screen code in [`rules/30-design.md`](./rules/30-design.md). Corners come in two kinds, controls and containers. Their values come from the tokens: 12 and 16px by default, or the values of a real design system when the theme was taken from one.
+
+## In the Bumpist pipeline
+
+[bumpist-agents](https://github.com/parksubeom/bumpist-agents) is a Claude Code plugin that turns a one-line idea into a Next.js service. It uses this repository like this:
+
+- The scaffold stage installs this repository's Next.js rules and skills into the service's `.claude/` folder, and the code after that follows them.
+- The verify stage records broken rules by [rule ID](#rule-ids).
+- In the design stage, the person compares three comps of the core screen in the browser and picks one. Each comp is generated from a real service's design system (DESIGN.md). The chosen comp's colors and corners become a [bumpist-design](https://github.com/parksubeom/bumpist-design) theme, and [oh-my-design](https://github.com/kwakseongjae/oh-my-design) draws the core screen. `rules/30-design.md` then applies to that theme's tokens.
+
+![The comp-picking page of bumpist-agents 0.2.0, with three comps of a results screen based on Toss, Linear and Stripe. Switching to dark turns all three dark; picking comp A and sending a note shows a confirmation](https://raw.githubusercontent.com/parksubeom/bumpist-agents/v0.2.0/assets/process/choose-flow.png)
+
+How comps are picked is decided in [ADR-015](./docs/suite/adr/015-visual-comps.md) (Korean). The [bumpist-agents README](https://github.com/parksubeom/bumpist-agents) shows how a real service was built with it (Korean).
 
 ## Bumpist repositories
 

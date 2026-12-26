@@ -23,7 +23,8 @@ UI-003·005·010을 검사해 어기는 값을 아예 내보내지 않는다. �
   (모달·드롭다운·팝오버·토스트)에만 `shadow-overlay` 한 단계로 쓰고, 테두리는 입력창 경계(`border-input`)처럼 기능이 있을 때만 쓴다.
 <!-- rule: UI-005 | severity: error | enforce: build,review -->
 - **모서리는 컨트롤과 컨테이너 두 가지뿐이다.** 버튼·입력창 같은 컨트롤은 `rounded-control`, 카드·시트 같은 컨테이너는
-  `rounded-container`를 쓴다. 값은 12px 또는 16px이다(paper: 컨트롤 12px, 컨테이너 16px). `rounded-md`, `rounded-[10px]`는 쓰지 않는다.
+  `rounded-container`를 쓴다. 값은 토큰이 정한다. 기본은 12px 또는 16px이다(paper: 컨트롤 12px, 컨테이너 16px). 실제 서비스의
+  디자인 시스템에서 가져온 테마(C1 `reference`)는 그 서비스의 값을 0~32px 안에서 쓴다. `rounded-md`, `rounded-[10px]`는 쓰지 않는다.
 <!-- rule: UI-006 | severity: error | enforce: build,review -->
 - **요소 사이를 넉넉히 띄운다.** 소비자형은 최소 24px, 작업 공간형은 최소 16px이다. 요소 사이는 `gap-stack`,
   구역 사이는 `gap-section`으로 쓴다(`space-y-*`, `p-*`도 같은 이름). 값이 프로필에 따라 바뀌므로 `gap-6` 같은 숫자로 고정하지 않는다.

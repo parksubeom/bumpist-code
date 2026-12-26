@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="#써-보기">써 보기</a> · <a href="#말로-시키면-되는-스킬">스킬</a> · <a href="#규칙-번호">규칙 번호</a> · <a href="#bumpist-저장소">다른 저장소</a>
+  <a href="#써-보기">써 보기</a> · <a href="#말로-시키면-되는-스킬">스킬</a> · <a href="#규칙-번호">규칙 번호</a> · <a href="#bumpist-파이프라인에서">Bumpist 파이프라인</a> · <a href="#bumpist-저장소">다른 저장소</a>
 </p>
 
 Claude Code가 작업 전에 읽는 프론트엔드 규칙과 스킬이에요. `npx bumpist-code init`이 Vue, React, Next.js 프로젝트의 `.claude/`에 규칙 문서와 스킬을 복사하고, Claude Code는 그 규칙대로 폴더를 나누고 컴포넌트와 테스트를 써요.
@@ -124,7 +124,7 @@ Claude Code로 Vue, React, Next.js(App Router)와 TypeScript 프론트엔드를 
 <details>
 <summary>디자인 기준</summary>
 
-기본 디자인 기준은 [bumpist-design](https://github.com/parksubeom/bumpist-design)의 원칙(UI-003부터 UI-011까지)이에요. [`rules/30-design.md`](./rules/30-design.md)가 그 원칙을 화면 코드에서 지키는 법을 담고 있어요. 칸막이 선 대신 여백으로 나누기, 모서리 12·16px, 신호등 색 대신 브랜드 색의 밝기 같은 것들이에요. 디자인 토큰이 있는 프로젝트에서는 언제나 토큰이 최종 기준이에요.
+기본 디자인 기준은 [bumpist-design](https://github.com/parksubeom/bumpist-design)의 원칙(UI-003부터 UI-011까지)이에요. [`rules/30-design.md`](./rules/30-design.md)가 그 원칙을 화면 코드에서 지키는 법을 담고 있어요. 칸막이 선 대신 여백으로 나누기, 모서리는 컨트롤과 컨테이너 두 가지만 쓰기, 신호등 색 대신 브랜드 색의 밝기 같은 것들이에요. 모서리 값은 기본이 12·16px이에요. 실제 서비스의 디자인 시스템에서 가져온 테마는 그 서비스의 값을 써요. 디자인 토큰이 있는 프로젝트에서는 언제나 토큰이 최종 기준이에요.
 
 화면을 다듬고 점수를 매기는 도구가 필요하면 [impeccable](https://github.com/pbakaus/impeccable)을 Claude Code 플러그인으로 함께 쓸 수 있어요(`claude plugin marketplace add pbakaus/impeccable`, `claude plugin install impeccable@impeccable`).
 
@@ -155,7 +155,7 @@ npm에 [semver](https://semver.org/lang/ko/)로 배포해요. 받은 버전은 �
 | `10-guardrails.md` | 임의 생성·변경·삭제 금지선 |
 | `15-working-sessions.md` | 작업 세션: 계획 먼저, 맥락 얇게, 자율성과 안전의 균형 |
 | `20-project-structure.md` | 모노레포 배치와 FSD 계층 |
-| `30-design.md` | 디자인 원칙 UI-003~011: 여백으로 나누기, 모서리 12·16px, 신호등 색 금지 |
+| `30-design.md` | 디자인 원칙 UI-003~011: 여백으로 나누기, 모서리 두 가지(기본 12·16px), 신호등 색 금지 |
 | `35-accessibility.md` | 접근성: 시맨틱, 키보드, 폼, 모달, 대비 |
 | `37-figma-to-code.md` | Figma 디자인을 토큰과 컨벤션에 맞춰 옮기기 |
 | `40-api-types.md` | openapi-typescript로 API 타입 만들기 |
@@ -197,6 +197,18 @@ npm에 [semver](https://semver.org/lang/ko/)로 배포해요. 받은 버전은 �
 - [`ci-workflow-template.md`](./docs/ai/ci-workflow-template.md): pnpm + Turborepo용 GitHub Actions 예시
 
 </details>
+
+## Bumpist 파이프라인에서
+
+[bumpist-agents](https://github.com/parksubeom/bumpist-agents)는 한 줄 아이디어를 Next.js 서비스로 만드는 Claude Code 플러그인이에요. 이 저장소는 그 안에서 이렇게 쓰여요.
+
+- 세팅 단계에서 이 저장소의 Next.js 규칙과 스킬을 서비스 프로젝트의 `.claude/`에 설치해요. 그 뒤의 코드는 이 규칙대로 써요.
+- 검사 단계는 깨진 규칙을 [규칙 번호](#규칙-번호)로 적어요.
+- 화면 설계 단계에서는 실제 서비스의 디자인 시스템(DESIGN.md)으로 만든 시안 3개를 브라우저에서 보고 하나를 골라요. 고른 시안의 색과 모서리는 [bumpist-design](https://github.com/parksubeom/bumpist-design) 테마가 돼요. 핵심 화면은 [oh-my-design](https://github.com/kwakseongjae/oh-my-design)이 그려요. `rules/30-design.md`의 원칙은 그 테마의 토큰을 기준으로 지켜요.
+
+![bumpist-agents 0.2.0의 시안 고르기 페이지. Toss, Linear, Stripe를 참고한 검사 결과 화면 시안 3개가 있다. 어둡게를 누르자 세 시안이 어두운 화면으로 바뀌고, A 시안을 고른 뒤 메모를 써서 보내면 '보냈어요'가 나온다](https://raw.githubusercontent.com/parksubeom/bumpist-agents/v0.2.0/assets/process/choose-flow.png)
+
+시안을 고르는 방식은 [ADR-015](./docs/suite/adr/015-visual-comps.md)에 정했어요. 실제 서비스를 만든 과정은 [bumpist-agents README](https://github.com/parksubeom/bumpist-agents#실제로-만든-과정)에 있어요.
 
 ## Bumpist 저장소
 
