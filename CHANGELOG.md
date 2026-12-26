@@ -14,6 +14,8 @@
 
 ### Changed
 
+- `rules/30-design.md` UI-005: 모서리 값은 토큰이 정한다고 고침. 기본은 12·16px이고, 실제 서비스의 디자인 시스템에서 가져온
+  테마(C1 `reference`)는 그 서비스의 값(0~32px)을 씀. bumpist-design의 UI-005 변경(bumpist-design#22)에 맞춤.
 - npm 배포를 메인테이너 컴퓨터의 `npm publish`에서 GitHub Actions(`release.yml`, npm trusted publisher)로 옮김.
   `vX.Y.Z` 태그를 올리면 테스트 뒤 배포하고, 출처 증명(provenance)이 붙음.
 

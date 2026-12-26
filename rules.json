@@ -2539,7 +2539,7 @@
       "status": "enforced",
       "file": "rules/30-design.md",
       "section": "원칙",
-      "line": 28
+      "line": 29
     },
     {
       "id": "UI-007",
@@ -2551,7 +2551,7 @@
       "status": "enforced",
       "file": "rules/30-design.md",
       "section": "원칙",
-      "line": 31
+      "line": 32
     },
     {
       "id": "UI-008",
@@ -2563,7 +2563,7 @@
       "status": "enforced",
       "file": "rules/30-design.md",
       "section": "원칙",
-      "line": 34
+      "line": 35
     },
     {
       "id": "UI-009",
@@ -2575,7 +2575,7 @@
       "status": "enforced",
       "file": "rules/30-design.md",
       "section": "원칙",
-      "line": 36
+      "line": 37
     },
     {
       "id": "UI-010",
@@ -2588,7 +2588,7 @@
       "status": "enforced",
       "file": "rules/30-design.md",
       "section": "원칙",
-      "line": 39
+      "line": 40
     },
     {
       "id": "UI-011",
@@ -2600,7 +2600,7 @@
       "status": "proposed",
       "file": "rules/30-design.md",
       "section": "원칙",
-      "line": 42
+      "line": 43
     },
     {
       "id": "VUE-001",
