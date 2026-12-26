@@ -14,6 +14,7 @@
 
 ### Changed
 
+- `assets/banner.svg`, `assets/logo.svg`: 주먹 그림, 영어 슬로건, 오래된 소개 문구를 빼고 다른 Bumpist 저장소 배너와 같은 형식(저장소 이름과 한 줄 설명)으로 바꿈.
 - `rules/30-design.md` UI-005: 모서리 값은 토큰이 정한다고 고침. 기본은 12·16px이고, 실제 서비스의 디자인 시스템에서 가져온
   테마(C1 `reference`)는 그 서비스의 값(0~32px)을 씀. bumpist-design의 UI-005 변경(bumpist-design#22)에 맞춤.
 - npm 배포를 메인테이너 컴퓨터의 `npm publish`에서 GitHub Actions(`release.yml`, npm trusted publisher)로 옮김.
