@@ -23,3 +23,16 @@ oh-my-design의 `hangul`, `omd-slop-audit`, `omd-restraint` 스킬은 선택이�
 ## 고려한 대안
 
 impeccable의 질문 화면이나 generate/live: 방향(world)을 고르거나 실행 중인 앱이 있어야 해서 코드가 생기기 전인 design 단계에 맞지 않음. 에이전트가 자유롭게 시안 만들기: 참고할 근거가 없어 에이전트 고유의 모양이 나옴. 글로 된 결정 카드만 쓰기(ADR-014의 기존 방식): 화면을 보지 않고 골라서 build 뒤에 다시 고치는 일이 생김. 화면마다 시안 3개: 정확하지만 화면 수 × 3만큼 시간이 들어 핵심 화면 하나로 줄임.
+
+## 보완 (2026-12-27)
+
+첫 구현에서는 에이전트가 시안 HTML을 직접 썼다. 사람이 본 시안은 참고 서비스와 둥글기, 글꼴, 배치가 달랐다. 그래서 결정의 마지막 두 문단을 아래 내용으로 바꾼다.
+
+- 시안은 스크립트(`specimen.mjs`)가 만든다. 세 시안은 같은 배치를 쓴다. 다른 것은 참고 서비스 DESIGN.md의 글자 크기 체계, 버튼과 입력창 모양, 색, 둥글기, 글꼴뿐이다. 에이전트는 시안 HTML을 쓰지 않는다.
+- 공개 라이선스 글꼴(Pretendard, Inter, IBM Plex Sans)은 시안에서도 내려받아 보여 준다.
+- 참고 서비스가 있는 테마는 그 서비스의 둥글기를 0~32px 안에서 그대로 쓴다. bumpist-design의 UI-005는 C1 테마에 `reference`가 있을 때 이를 허용한다.
+- 사람이 시안을 고르면 `design-md.mjs`가 프로젝트 루트의 DESIGN.md를 만든다. 핵심 화면은 oh-my-design이 이 DESIGN.md로 한 번 그린다. 소개 페이지는 `omd:landing`으로 그린다. 앱 화면은 고른 시안 파일을 `omd:apply`로 고친다.
+- oh-my-design 검사(render, contrast, 소개 페이지는 landing)와 `omd-designer-review`에서 막는 문제가 없을 때까지 최대 세 번 고친다. DESIGN.md와 oh-my-design 규칙이 부딪히면 DESIGN.md를 따르고 그 사실을 C4 `decisions`에 남긴다.
+- oh-my-design은 필수다. design 단계를 시작하기 전에 doctor가 설치를 확인한다. 설치는 사용자 폴더(`--global`)에 한다. 서비스 저장소에는 oh-my-design의 훅이나 파일이 생기지 않는다.
+
+이유: 임시 폴더에서 같은 소개 페이지를 oh-my-design(`omd:landing`)과 토스 DESIGN.md로 그려 봤다. 사람은 이 결과가 에이전트가 직접 그린 시안보다 원하는 수준에 가깝다고 골랐다. 이 시험에서 화면 하나를 그리는 데 31분이 걸렸다. 시안 3개를 모두 oh-my-design으로 그리면 시간이 세 배로 늘어난다. 그래서 고르기는 스크립트가 만든 시안으로 하고, oh-my-design은 고른 방향으로 한 번만 그린다. 앱 화면(검사 결과)도 고른 견본을 `omd:apply`로 고쳐 봤다. 7분이 걸렸고, 검사와 리뷰에서 막는 문제 없이 끝났다. 화면의 글자 61개는 모두 screens.json의 copy에서 나왔다.
